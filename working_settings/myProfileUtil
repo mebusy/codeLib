@@ -390,4 +390,5 @@ fi
 # alias localkilo="XDG_CONFIG_HOME=$HOME/.config/kilo-local kilo"
 
 alias last_kilo_id="kilo session list -n 1 --format json | jq -r '.[0].id'"
-
+# alias first_line_item="awk 'NF >= 2 {print \$1}'"
+alias first_line_item="awk '{print \$1}'"
