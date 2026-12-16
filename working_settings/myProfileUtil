@@ -390,5 +390,72 @@ fi
 # alias localkilo="XDG_CONFIG_HOME=$HOME/.config/kilo-local kilo"
 
 alias last_kilo_id="kilo session list -n 1 --format json | jq -r '.[0].id'"
+# alias 中的 $1 会被 shell 解释，所以要用 \$1, 所以其实更建议用函数而不是 alias
 # alias first_line_item="awk 'NF >= 2 {print \$1}'"
-alias first_line_item="awk '{print \$1}'"
+alias first_line_item="awk 'NF {print \$1}'"
+
+
+# Delete Kilo sessions by title pattern
+# Usage:
+#   kilo_del_session_by_pattern "pattern"
+#   kilo_del_session_by_pattern "pattern" -f
+
+function kilo_del_session_by_pattern() {
+    local pattern="$1"
+    local force="${2:-}"
+    local sessions
+    local count
+    local id
+    local title
+    local answer
+
+    if [ -z "$pattern" ]; then
+        kilo session list --all
+        echo "Usage: kilo_del_session_by_pattern pattern [-f]"
+        return 1
+    fi
+
+    if [ "$force" != "" ] && [ "$force" != "-f" ]; then
+        echo "Unknown option: $force"
+        return 1
+    fi
+
+    sessions=$(kilo session list --all --format json |
+        jq -r --arg pattern "$pattern" \
+        '.[] | select(.title | contains($pattern)) | [.id, .title] | @tsv')
+
+    if [ -z "$sessions" ]; then
+        echo "No matching sessions found: $pattern"
+        return 0
+    fi
+
+    count=$(printf '%s\n' "$sessions" | wc -l | tr -d ' ')
+
+    echo "Found $count matching sessions:"
+    echo "$sessions" | awk -F '\t' '{printf "  %s  %s\n", $1, $2}'
+
+    if [ "$force" != "-f" ]; then
+        printf "\nDelete these sessions? [y/N] "
+        read -r answer
+
+        case "$answer" in
+            y|Y|yes|YES) ;;
+            *)
+                echo "Cancelled."
+                return 0
+                ;;
+        esac
+    fi
+
+    while IFS=$'\t' read -r id title; do
+        [ -z "$id" ] && continue
+
+        echo "Deleting: $title ($id)"
+        kilo session delete "$id" || {
+            echo "Failed to delete: $id"
+        }
+    done <<< "$sessions"
+
+    echo "Done."
+}
+
