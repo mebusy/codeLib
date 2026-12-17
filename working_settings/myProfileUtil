@@ -460,6 +460,105 @@ function kilo_del_session_by_pattern() {
 }
 
 
+function codex_del_session_by_pattern() {
+    local pattern="${1:-}"
+    local force="${2:-}"
+    local sessions
+    local id
+    local title
+    local answer
+    local failed=0
+
+    if [ "$#" -gt 2 ] || { [ -n "$force" ] && [ "$force" != "-f" ]; }; then
+        echo 'Usage: codex_del_session_by_pattern pattern [-f]' >&2
+        return 1
+    fi
+    if ! command -v codex >/dev/null || ! command -v python3 >/dev/null; then
+        echo 'codex and python3 are required.' >&2
+        return 1
+    fi
+
+    sessions=$(python3 - "$pattern" <<'PY'
+import json
+import subprocess
+import sys
+from uuid import UUID
+
+pattern = sys.argv[1]
+matches = {}
+try:
+    with subprocess.Popen(
+        ["codex", "app-server", "--listen", "stdio://"],
+        stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding="utf-8",
+    ) as server:
+        def send(message):
+            server.stdin.write(json.dumps(message) + "\n")
+            server.stdin.flush()
+
+        def request(method, params):
+            send({"id": 1, "method": method, "params": params})
+            for line in server.stdout:
+                reply = json.loads(line)
+                if reply.get("id") == 1:
+                    if "error" in reply:
+                        raise RuntimeError(reply["error"]["message"])
+                    return reply["result"]
+            raise RuntimeError("Codex app-server closed before replying")
+
+        request("initialize", {"clientInfo": {"name": "session_cleanup", "version": "1.0"}})
+        send({"method": "initialized"})
+        for archived in (False, True):
+            params = {"archived": archived, "modelProviders": [],
+                      "sourceKinds": ["cli", "vscode", "appServer", "exec", "unknown"]}
+            while True:
+                page = request("thread/list", params)
+                for thread in page["data"]:
+                    title = thread.get("name") or thread.get("preview") or ""
+                    if pattern in title:
+                        matches[str(UUID(thread["id"]))] = json.dumps(title, ensure_ascii=False)[1:-1]
+                if not page.get("nextCursor"):
+                    break
+                params["cursor"] = page["nextCursor"]
+except (OSError, RuntimeError, ValueError, KeyError) as error:
+    sys.exit(f"Could not list Codex sessions: {error}")
+
+for thread_id, title in matches.items():
+    print(f"{thread_id}\t{title}")
+PY
+    ) || return 1
+
+    if [ -z "$pattern" ]; then
+        [ -z "$sessions" ] || printf '%s\n' "$sessions"
+        echo 'Usage: codex_del_session_by_pattern pattern [-f]'
+        return 1
+    fi
+    if [ -z "$sessions" ]; then
+        printf 'No matching sessions found: %s\n' "$pattern"
+        return 0
+    fi
+
+    printf 'Matching Codex sessions:\n%s\n' "$sessions"
+    if [ "$force" != "-f" ]; then
+        printf '\nPermanently delete these sessions? [y/N] '
+        read -r answer || answer=''
+        case "$answer" in
+            y|Y|yes|YES) ;;
+            *) echo 'Cancelled.'; return 0 ;;
+        esac
+    fi
+
+    while IFS=$'\t' read -r id title; do
+        printf 'Deleting: %s (%s)\n' "$title" "$id"
+        if ! codex delete --force "$id"; then
+            printf 'Failed to delete: %s\n' "$id" >&2
+            failed=1
+        fi
+    done <<< "$sessions"
+
+    return "$failed"
+}
+
+
 function myClear() {
     # if tmux, tmux clear-history
     # if not tmux  clear && printf '\033[3J'
