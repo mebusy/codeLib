@@ -1,7 +1,7 @@
 # Gemma 4 12B (vision/audio oriented runtime profile for Ollama)
 # 注意：将 FROM 改成你本地实际可用的 gemma4 12b 模型标签
 # 例如：FROM gemma4:12b
-FROM gemma4:12b
+FROM gemma4:12b-mlx
 
 # 偏稳健、结构化输出更友好（VQA/OCR/ASR摘要）
 PARAMETER temperature 0.2
