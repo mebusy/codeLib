@@ -1,6 +1,6 @@
 FROM bonsai-2:27b
 
-PARAMETER num_ctx 32768
+PARAMETER num_ctx 81920
 
 # kilo 配置 output limit 要注意：
 #
