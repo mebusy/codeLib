@@ -464,7 +464,7 @@ function myClear() {
     # if tmux, tmux clear-history
     # if not tmux  clear && printf '\033[3J'
     if [ -n "$TMUX" ]; then
-        tmux clear-history
+        clear && tmux clear-history
     else
         clear && printf '\033[3J'
     fi
