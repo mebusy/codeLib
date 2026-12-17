@@ -459,3 +459,14 @@ function kilo_del_session_by_pattern() {
     echo "Done."
 }
 
+
+function myClear() {
+    # if tmux, tmux clear-history
+    # if not tmux  clear && printf '\033[3J'
+    if [ -n "$TMUX" ]; then
+        tmux clear-history
+    else
+        clear && printf '\033[3J'
+    fi
+}
+
