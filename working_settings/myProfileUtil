@@ -558,6 +558,73 @@ PY
     return "$failed"
 }
 
+function opencode_del_session_by_pattern() {
+    local pattern="$1"
+    local force="${2:-}"
+    local session_json
+    local sessions
+    local count
+    local id
+    local title
+    local answer
+
+    if [ -z "$pattern" ]; then
+        opencode session list
+        echo "Usage: opencode_del_session_by_pattern pattern [-f]"
+        return 1
+    fi
+
+    if [ -n "$force" ] && [ "$force" != "-f" ]; then
+        echo "Unknown option: $force"
+        return 1
+    fi
+
+    session_json=$(opencode session list --format json) || {
+        echo "Failed to list OpenCode sessions."
+        return 1
+    }
+
+    sessions=$(printf '%s\n' "$session_json" |
+        jq -r --arg pattern "$pattern" \
+        '.[] | select(.title | contains($pattern)) | [.id, .title] | @tsv') || {
+        echo "Failed to parse OpenCode session list."
+        return 1
+    }
+
+    if [ -z "$sessions" ]; then
+        echo "No matching sessions found: $pattern"
+        return 0
+    fi
+
+    count=$(printf '%s\n' "$sessions" | wc -l | tr -d ' ')
+
+    echo "Found $count matching sessions:"
+    printf '%s\n' "$sessions" | awk -F '\t' '{printf "  %s  %s\n", $1, $2}'
+
+    if [ "$force" != "-f" ]; then
+        printf "\nDelete these sessions? [y/N] "
+        read -r answer
+
+        case "$answer" in
+            y|Y|yes|YES) ;;
+            *)
+                echo "Cancelled."
+                return 0
+                ;;
+        esac
+    fi
+
+    while IFS=$'\t' read -r id title; do
+        [ -z "$id" ] && continue
+
+        echo "Deleting: $title ($id)"
+        opencode session delete "$id" || {
+            echo "Failed to delete: $id"
+        }
+    done <<< "$sessions"
+
+    echo "Done."
+}
 
 function myClear() {
     # if tmux, tmux clear-history
