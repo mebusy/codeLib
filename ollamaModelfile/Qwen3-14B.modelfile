@@ -1,6 +1,6 @@
 FROM qwen3:14b
 
-PARAMETER num_ctx 32768
+PARAMETER num_ctx 81920
 
 # 代码任务偏确定性：减少“花样”和无谓猜测
 PARAMETER temperature 0.2
