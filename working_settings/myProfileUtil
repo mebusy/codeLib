@@ -636,6 +636,8 @@ function myClear() {
     fi
 }
 
+alias ss='open -a ScreenSaverEngine'
+
 # ollama 显存优化
 
 export OLLAMA_KV_CACHE_TYPE=q8_0
