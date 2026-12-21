@@ -646,5 +646,5 @@ export OLLAMA_NUM_PARALLEL=1
 
 
 # TODO ajust GPU capacity
-# sudo sysctl iogpu.wired_limit_mb=18432
-# sysctl iogpu.wired_limit_mb
+# sudo sysctl iogpu.wired_limit_mb=20480  # 20G
+# sysctl iogpu.wired_limit_mb  # check current setting
