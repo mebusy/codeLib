@@ -644,3 +644,7 @@ export OLLAMA_KV_CACHE_TYPE=q8_0
 export OLLAMA_FLASH_ATTENTION=1
 export OLLAMA_NUM_PARALLEL=1
 
+
+# TODO ajust GPU capacity
+# sudo sysctl iogpu.wired_limit_mb=18432
+# sysctl iogpu.wired_limit_mb
