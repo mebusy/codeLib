@@ -680,7 +680,7 @@ export OLLAMA_NUM_PARALLEL=1
 
 # 解密密码
 
-function mp() {
+function myLocalPwd() {
     (
       cd "$HOME/.local-password-keys" || exit 1
       openssl pkeyutl -decrypt -inkey private.pem -in password.enc \
