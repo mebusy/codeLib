@@ -459,6 +459,21 @@ function kilo_del_session_by_pattern() {
     echo "Done."
 }
 
+kilo_session_infos() {
+  kilo db "
+    SELECT
+    s.id,
+    s.title,
+    COUNT(DISTINCT m.id) AS message_count,
+    ROUND(SUM(LENGTH(m.data) + LENGTH(p.data)) / 1024.0, 2) AS size_kb
+    FROM session s
+    LEFT JOIN message m ON m.session_id = s.id
+    LEFT JOIN part p ON p.message_id = m.id
+    GROUP BY s.id
+    ORDER BY size_kb DESC; 
+  "
+}
+
 
 function codex_del_session_by_pattern() {
     local pattern="${1:-}"
