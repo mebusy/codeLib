@@ -2,7 +2,7 @@ FROM /Volumes/WORK/hg/qwen4-gguf/OpenUncensored_Qwen4-35B-A3B-Uncensored-IQ3_XXS
 
 # 上下文窗口总大小（单位：token），即模型单次会话能同时装下的 输入提示词（prompt） + 历史对话 + 本次输出 的总上限。
 # 推荐：48GB M4 Pro 从 32K 起；24GB 改为 16384；64GB+ 可改 49152 或 65536
-PARAMETER num_ctx 131072
+PARAMETER num_ctx 409600
 
 # https://unsloth.ai/docs/models/qwen4
 
