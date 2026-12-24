@@ -718,4 +718,4 @@ case "$PATH" in
 esac
 # <<< Magnitude CLI PATH <<<
 
-
+export PATH="$HOME/.local/bin:$PATH"
