@@ -215,3 +215,10 @@ export PATH="$PATH:/Users/qibinyi/.lmstudio/bin"
 
 export HOMEBREW_NO_AUTO_UPDATE=0
 
+
+# >>> Magnitude CLI PATH >>>
+case "$PATH" in
+  "$HOME/.magnitude/bin"|"$HOME/.magnitude/bin":*) ;;
+  *) export PATH="$HOME/.magnitude/bin:$PATH" ;;
+esac
+# <<< Magnitude CLI PATH <<<
