@@ -706,6 +706,16 @@ function myLocalPwd() {
     )
 }
 
+# ------------------------------------------------------------------------------------------
 
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/qibinyi/.lmstudio/bin"
+
+# >>> Magnitude CLI PATH >>>
+case "$PATH" in
+  "$HOME/.magnitude/bin"|"$HOME/.magnitude/bin":*) ;;
+  *) export PATH="$HOME/.magnitude/bin:$PATH" ;;
+esac
+# <<< Magnitude CLI PATH <<<
 
 
