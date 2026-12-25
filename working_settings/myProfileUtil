@@ -666,7 +666,8 @@ export OLLAMA_KEEP_ALIVE="1h"
 
 # TODO ajust GPU capacity
 # sudo sysctl iogpu.wired_limit_mb=20480  # 20G
-# sysctl iogpu.wired_limit_mb  # check current setting
+#
+sysctl iogpu.wired_limit_mb  # check current setting
 
 # ----------------------------------------------------------------------------
 
@@ -707,6 +708,13 @@ function myLocalPwd() {
         -pkeyopt rsa_padding_mode:oaep \
         -pkeyopt rsa_oaep_md:sha256 -pkeyopt rsa_mgf1_md:sha256  | pbcopy
     )
+}
+
+# quit chrome
+function quitChrome() {
+    if [ `uname` = "Darwin" ]; then
+        osascript -e 'quit app "Google Chrome"'
+    fi
 }
 
 # ------------------------------------------------------------------------------------------
