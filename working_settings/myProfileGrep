@@ -86,6 +86,7 @@ myfind () {
     echo '     use --pcre2  "(?=.*A)(?=.*B)" to find line matching both A and B'
     echo '           (?=...) is positive lookahead, 不消耗字符'
     echo 'use grep -v to Reverse/Exclude patterns'
+    echo 'sometimes you need ... 2>&1 | grep --line-buffered ...' to avoid buffering and stderr output
     return 1
   fi
   # 默认输出 path:line:match

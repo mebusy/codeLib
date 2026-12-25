@@ -387,7 +387,7 @@ else
     fi
 fi
 
-alias ollamaLaunch="ollama serve 2>&1 | grep --line-buffered -v recurrent | egrep --line-buffered -i 'max_tokens|num_predict|memory|load_tensors|print_timing'"
+alias ollamaLaunch="ollama serve 2>&1 | grep --line-buffered -v memory_seq_rm | egrep --line-buffered -i 'max_tokens|num_predict|memory|load_tensors|print_timing'"
 
 
 # alias localkilo="XDG_CONFIG_HOME=$HOME/.config/kilo-local kilo"
