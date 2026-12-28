@@ -729,3 +729,5 @@ esac
 # <<< Magnitude CLI PATH <<<
 
 export PATH="$HOME/.local/bin:$PATH"
+
+alias watchDiskSwap="watch -n 1 'sysctl vm.swapusage'"
