@@ -149,3 +149,10 @@ myT4() {
 
     tmux attach -t "$session"
 }
+
+# remote MacB tmux  cat xxx | pbcopy 不能传到 MacA 的剪贴板?使用下面的函数
+function pbcopy_remote() {
+    local data
+    data=$(cat)
+    printf '\033]52;c;%s\a' "$(printf '%s' "$data" | base64 | tr -d '\n')"
+}
