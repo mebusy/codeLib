@@ -3,7 +3,8 @@ FROM fabricaai/swift-qwen4-gsq:iq2_s-bf16
 # 上下文窗口总大小（单位：token），即模型单次会话能同时装下的 输入提示词（prompt） + 历史对话 + 本次输出 的总上限。
 # 推荐：48GB M4 Pro 从 32K 起；24GB 改为 16384；64GB+ 可改 49152 或 65536
 # 256K = 262144，512K = 524288，1M = 1048576
-PARAMETER num_ctx 262144
+# 192K = 196608
+PARAMETER num_ctx 196608
 
 # https://unsloth.ai/docs/models/qwen4
 
@@ -16,7 +17,7 @@ PARAMETER presence_penalty 0.0
 PARAMETER repeat_penalty 1.0
 
 # MTP
-PARAMETER draft_num_predict 2
+PARAMETER draft_num_predict 1
 
 # 单次回答最多生成的输出 token 数（相当于最大回复长度上限，在部分 API/CLI 语境下也对应 max_tokens
 # 防止一次任务无限生成；复杂修改可在客户端临时提高
