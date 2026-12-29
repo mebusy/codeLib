@@ -730,4 +730,4 @@ esac
 
 export PATH="$HOME/.local/bin:$PATH"
 
-alias watchDiskSwap="watch -n 1 'sysctl vm.swapusage'"
+alias watchSwap="watch -n 1  'memory_pressure | grep -E \"(outs)\"'"
