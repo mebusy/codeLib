@@ -17,7 +17,7 @@ PARAMETER presence_penalty 0.0
 PARAMETER repeat_penalty 1.0
 
 # MTP
-PARAMETER draft_num_predict 1
+PARAMETER draft_num_predict 3
 
 # 单次回答最多生成的输出 token 数（相当于最大回复长度上限，在部分 API/CLI 语境下也对应 max_tokens
 # 防止一次任务无限生成；复杂修改可在客户端临时提高
