@@ -1,0 +1,16 @@
+# > hf download qvac/VisionPsy2-850M-GGUF \
+#   VisionPsy2-850M-q4_k_m-imat.gguf \
+#   mmproj-VisionPsy2-850M-q8.gguf \
+#   --local-dir VisionPsy2-850M-GGUF
+
+FROM /Volumes/WORK/hg/VisionPsy2-850M-GGUF/VisionPsy2-850M-q4_k_m-imat.gguf
+
+FROM /Volumes/WORK/hg/VisionPsy2-850M-GGUF/mmproj-VisionPsy2-850M-q8.gguf
+
+# 上下文窗口总大小（单位：token），即模型单次会话能同时装下的 输入提示词（prompt） + 历史对话 + 本次输出 的总上限。
+# 推荐：48GB M4 Pro 从 32K 起；24GB 改为 16384；64GB+ 可改 49152 或 65536
+# 256K = 262144，512K = 524288，1M = 1048576
+# 192K = 196608
+PARAMETER num_ctx 131072
+
+PARAMETER temperature 0
