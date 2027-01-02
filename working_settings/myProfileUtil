@@ -731,3 +731,4 @@ esac
 export PATH="$HOME/.local/bin:$PATH"
 
 alias watchSwap="watch -n 1  'memory_pressure | grep -E \"(outs)\"'"
+alias myDiskUsage="diskutil apfs list"
